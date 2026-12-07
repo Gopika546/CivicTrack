@@ -1,0 +1,205 @@
+﻿@{
+    ViewData["Title"] = "A Better City Starts With Us";
+}
+
+<section class="hero-section">
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <div class="hero-kicker">
+                    <span>✦</span> YOUR CITY. YOUR VOICE. YOUR IMPACT.
+                </div>
+
+                <h1 class="hero-title">
+                    Let's build a city<br />
+                    that <span>cares.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Every pothole, broken streetlight and overflowing bin
+                    deserves attention. Report civic issues, track progress
+                    and help make your neighbourhood a better place to live.
+                </p>
+
+                <div class="hero-actions">
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-mustard">
+                        Report an Issue &nbsp; ↗
+                    </a>
+                    <a href="#how-it-works" class="btn btn-outline-light-custom">
+                        Discover how it works
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="city-art">
+                    <div class="city-circle"></div>
+
+                    <div class="floating-note note-top">
+                        🌱 A better neighbourhood
+                    </div>
+
+                    <div class="city-building building-one">
+                        <div class="building-windows"></div>
+                    </div>
+                    <div class="city-building building-two">
+                        <div class="building-windows"></div>
+                    </div>
+                    <div class="city-building building-three">
+                        <div class="building-windows"></div>
+                    </div>
+                    <div class="city-building building-four">
+                        <div class="building-windows"></div>
+                    </div>
+
+                    <div class="city-ground"></div>
+
+                    <div class="floating-note note-bottom">
+                        📍 Your voice matters!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-strip">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-6 col-md-3 stat-item">
+                <div class="stat-number">01</div>
+                <div class="stat-label">Report an issue</div>
+            </div>
+            <div class="col-6 col-md-3 stat-item">
+                <div class="stat-number">02</div>
+                <div class="stat-label">Get it reviewed</div>
+            </div>
+            <div class="col-6 col-md-3 stat-item">
+                <div class="stat-number">03</div>
+                <div class="stat-label">Track the progress</div>
+            </div>
+            <div class="col-6 col-md-3 stat-item">
+                <div class="stat-number">04</div>
+                <div class="stat-label">See the change</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-space" id="about">
+    <div class="container">
+        <div class="row align-items-end mb-5">
+            <div class="col-lg-7">
+                <div class="section-kicker">WHY CIVICTRACK?</div>
+                <h2 class="section-heading">
+                    Better streets.<br />Stronger communities.
+                </h2>
+            </div>
+            <div class="col-lg-5">
+                <p class="section-description">
+                    CivicTrack connects citizens, administrators and field
+                    workers through one simple platform. No more ignored
+                    complaints or unclear updates.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4" id="features">
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h4>Report Locally</h4>
+                    <p>Submit civic complaints with location details and photos to help teams understand the issue.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon">🔎</div>
+                    <h4>Track Progress</h4>
+                    <p>Follow your complaint status and know what is happening at every stage.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h4>Team Coordination</h4>
+                    <p>Administrators can review issues and assign tasks to the right field workers.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon">🌿</div>
+                    <h4>Real Change</h4>
+                    <p>Build cleaner, safer and more responsive neighbourhoods together.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-space process-section" id="how-it-works">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-kicker">SIMPLE PROCESS</div>
+            <h2 class="section-heading">From problem to progress.</h2>
+            <p class="section-description mx-auto">
+                Four simple steps to make your civic concern count.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="process-card">
+                    <div class="process-number">01</div>
+                    <h5>Raise a Complaint</h5>
+                    <p>Citizen reports an issue with its category, description, location and image.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="process-card">
+                    <div class="process-number">02</div>
+                    <h5>Admin Review</h5>
+                    <p>Admin checks the complaint and approves or rejects it after review.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="process-card">
+                    <div class="process-number">03</div>
+                    <h5>Worker Assignment</h5>
+                    <p>Approved complaints are assigned to workers for field-level action.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="process-card">
+                    <div class="process-number">04</div>
+                    <h5>Resolution</h5>
+                    <p>Worker submits completion proof and admin verifies the resolution.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section" id="get-started">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2>Your neighbourhood needs your voice.</h2>
+                <p class="mb-0 mt-3">
+                    Be part of a smarter, cleaner and more connected city.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                <a asp-controller="Account" asp-action="Login" class="btn btn-mustard">
+                    Open CivicTrack Portal ↗
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

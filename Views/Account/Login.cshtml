@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Sign in";
+    ViewData["AuthPage"] = true;
+}
+<section class="auth-shell">
+    <div class="auth-art">
+        <div class="auth-orbit"></div>
+        <span class="auth-sticker sticker-one">🌿 Better streets</span>
+        <span class="auth-sticker sticker-two">📍 Your voice matters</span>
+        <div class="auth-art-copy">
+            <span class="eyebrow">WELCOME TO CIVICTRACK</span>
+            <h1>Small actions.<br><em>Stronger</em> communities.</h1>
+            <p>One connected place for citizens, city administrators and field teams to turn local problems into real progress.</p>
+        </div>
+        <div class="auth-city">🏘️　🌳　🚲　💡</div>
+    </div>
+    <div class="auth-form-side">
+        <div class="auth-form-card">
+            <a asp-controller="Home" asp-action="Index" class="back-home">← Back to website</a>
+            <div class="auth-mark">C</div>
+            <span class="eyebrow">YOUR CITY, CONNECTED</span>
+            <h2>Welcome back</h2>
+            <p class="muted">Sign in to continue making a difference.</p>
+            <form id="loginForm">
+                <label>Email address</label>
+                <input class="form-control civic-input" type="email" name="email" placeholder="you@example.com" required />
+                <label>Password</label>
+                <input class="form-control civic-input" type="password" name="password" placeholder="Enter your password" required />
+                <div id="loginMessage" class="form-message"></div>
+                <button class="btn btn-coral w-100 auth-submit" type="submit">Sign in to CivicTrack ↗</button>
+            </form>
+            <p class="auth-switch">New to CivicTrack? <a asp-controller="Account" asp-action="Register">Create an account</a></p>
+            <div class="auth-footnote">Secure access for Citizen · Admin · Worker</div>
+        </div>
+    </div>
+</section>
+@section Scripts {
+    <script src="~/js/auth.js" asp-append-version="true"></script>
+}

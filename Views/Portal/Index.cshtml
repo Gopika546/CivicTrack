@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "My CivicTrack";
+    ViewData["PortalPage"] = true;
+}
+<div class="portal-wrap">
+    <aside class="portal-sidebar">
+        <a class="portal-brand" asp-controller="Home" asp-action="Index"><span>C</span> CivicTrack</a>
+        <div class="portal-user"><div class="user-avatar" id="userAvatar">C</div><div><strong id="userName">Loading...</strong><small id="userRole">CIVIC MEMBER</small></div></div>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="portal-nav">
+            <button class="active" data-section="overview">◈ <span>Overview</span></button>
+            <button data-section="complaints" id="navComplaints">▤ <span>Complaints</span></button>
+            <button data-section="tasks" id="navTasks">✓ <span>My tasks</span></button>
+            <button data-section="workers" id="navWorkers">♧ <span>Workers</span></button>
+            <button data-section="notifications">♢ <span>Notifications</span><b id="notificationBadge">0</b></button>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">🌿 <strong>Better cities begin here.</strong><small>Every report makes a difference.</small></div>
+            <button id="logoutButton" class="logout-button">↪ Sign out</button>
+        </div>
+    </aside>
+    <main class="portal-main">
+        <header class="portal-topbar"><div><span class="eyebrow" id="todayLabel">CIVICTRACK WORKSPACE</span><h1 id="pageTitle">Your neighbourhood, in progress.</h1></div><button class="notification-top" data-open-section="notifications">♢ <span>Updates</span></button></header>
+        <div id="portalAlert" class="portal-alert" hidden></div>
+        <section id="overviewSection" class="portal-section">
+            <div class="welcome-banner"><div><span class="eyebrow">A LITTLE PROGRESS GOES A LONG WAY</span><h2 id="welcomeTitle">Welcome back!</h2><p id="welcomeText">Here is what's happening in your civic workspace today.</p></div><div class="welcome-illustration">🌳<span>🏘️</span></div></div>
+            <div class="metric-grid" id="metricGrid"></div>
+            <div class="dashboard-columns"><div class="panel"><div class="panel-heading"><div><span class="eyebrow">LATEST ACTIVITY</span><h3 id="activityTitle">Recent complaints</h3></div><button class="text-action" data-open-section="complaints">View all →</button></div><div id="recentList" class="data-list"></div></div><div class="panel accent-panel"><span class="eyebrow">CIVICTRACK FLOW</span><h3>From report<br>to resolution.</h3><div class="mini-flow"><div><i>01</i><span>Citizen reports an issue</span></div><div><i>02</i><span>Admin reviews & assigns</span></div><div><i>03</i><span>Worker completes the task</span></div><div><i>04</i><span>Admin verifies the proof</span></div></div></div></div>
+        </section>
+        <section id="complaintsSection" class="portal-section" hidden>
+            <div class="section-toolbar"><div><span class="eyebrow">CITIZEN SERVICES</span><h2 id="complaintsHeading">Your complaints</h2></div><button id="showComplaintForm" class="btn btn-coral">＋ Raise a complaint</button></div>
+            <div id="complaintFormWrap" class="panel form-panel" hidden>
+                <div class="panel-heading"><div><span class="eyebrow">TELL US WHAT HAPPENED</span><h3>Report a civic issue</h3></div><button class="close-panel" id="closeComplaintForm">×</button></div>
+                <form id="complaintForm">
+                    <div class="form-grid"><div><label>Issue title</label><input name="title" class="form-control civic-input" required minlength="5" maxlength="150" placeholder="e.g. Street light not working" /></div><div><label>Category</label><select name="categoryId" id="categorySelect" class="form-select civic-input" required><option value="">Choose category</option></select></div><div class="full"><label>Description</label><textarea name="description" class="form-control civic-input" rows="3" required minlength="10" maxlength="2000" placeholder="Describe the issue clearly..."></textarea></div><div class="full"><label>Exact location / address</label><input name="address" class="form-control civic-input" required maxlength="300" placeholder="Street, area, landmark..." /></div><div><label>Latitude (optional)</label><input name="latitude" type="number" step="any" class="form-control civic-input" placeholder="Optional" /></div><div><label>Longitude (optional)</label><input name="longitude" type="number" step="any" class="form-control civic-input" placeholder="Optional" /></div><div class="full"><label>Issue photos (up to 5, JPG/PNG/WEBP, max 5 MB each)</label><input name="images" type="file" accept=".jpg,.jpeg,.png,.webp" multiple class="form-control civic-input" /></div></div>
+                    <div id="complaintFormMessage" class="form-message"></div><button class="btn btn-coral">Submit complaint ↗</button>
+                </form>
+            </div>
+            <div class="panel"><div class="panel-heading"><div><span class="eyebrow">TRACK EVERY STEP</span><h3 id="complaintListTitle">Complaint register</h3></div><span class="small-muted" id="complaintCount"></span></div><div id="complaintList" class="table-responsive"></div></div>
+        </section>
+        <section id="tasksSection" class="portal-section" hidden><div class="section-toolbar"><div><span class="eyebrow">FIELD OPERATIONS</span><h2>Assigned tasks</h2></div></div><div id="taskList" class="task-grid"></div></section>
+        <section id="workersSection" class="portal-section" hidden><div class="section-toolbar"><div><span class="eyebrow">FIELD TEAM</span><h2>Worker management</h2><p class="muted">Create and manage the team that handles approved complaints.</p></div><button class="btn btn-coral" id="showWorkerForm">＋ Add worker</button></div><div id="workerFormWrap" class="panel form-panel" hidden><div class="panel-heading"><h3>Create worker account</h3><button class="close-panel" id="closeWorkerForm">×</button></div><form id="workerForm"><div class="form-grid"><div><label>Full name</label><input name="fullName" class="form-control civic-input" required /></div><div><label>Email</label><input name="email" type="email" class="form-control civic-input" required /></div><div><label>Phone</label><input name="phoneNumber" class="form-control civic-input" required /></div><div><label>Address</label><input name="address" class="form-control civic-input" required /></div><div><label>Temporary password</label><input name="password" type="password" minlength="8" class="form-control civic-input" required /></div></div><div id="workerFormMessage" class="form-message"></div><button class="btn btn-coral">Create worker</button></form></div><div class="panel"><div id="workerList"></div></div></section>
+        <section id="notificationsSection" class="portal-section" hidden><div class="section-toolbar"><div><span class="eyebrow">STAY IN THE LOOP</span><h2>Notifications</h2></div><button id="markAllRead" class="text-action">Mark all as read</button></div><div class="panel"><div id="notificationList" class="data-list"></div></div></section>
+    </main>
+</div>
+<div class="modal-backdrop-custom" id="detailModal" hidden><div class="detail-modal"><button class="close-panel modal-close" id="closeDetail">×</button><div id="detailContent"></div></div></div>
+@section Scripts {
+    <script src="~/js/portal.js" asp-append-version="true"></script>
+}
